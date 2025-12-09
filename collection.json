@@ -1,0 +1,692 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http://localhost:8000"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "info": {
+        "name": "Tocaan API Documentation",
+        "_postman_id": "56565d34-9426-4f25-b7c3-56165b9f773d",
+        "description": "this is the api documentation of Tocaan project ",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "auth",
+            "description": "APIs for manage auth",
+            "item": [
+                {
+                    "name": "login",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/auth/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/auth/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\",\"password\":\"architecto\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":76,\"name\":\"Ms. Elisabeth Okuneva\",\"email\":\"gulgowski.asia@example.com\"},\"token\":\"1|127dsolhgjhudgydgi13\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\": \"error\",\"error\": \"Invalid credentials\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"The email field is required.\",\"errors\": {\"email\": [\"The email field is required.\"]}}",
+                            "name": ""
+                        }
+                    ],
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "// Auto-save token from login/register",
+                                    "if (pm.response.code === 200) {",
+                                    "    try {",
+                                    "        const response = pm.response.json();",
+                                    "        if (response.token) {",
+                                    "            pm.collectionVariables.set(\"token\", response.token);",
+                                    "            console.log(\"\u2713 Token saved successfully:\", response.token);",
+                                    "        }",
+                                    "    } catch (e) {",
+                                    "        console.error(\"Error saving token:\", e);",
+                                    "    }",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "register",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/auth/register",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/auth/register"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\",\"name\":\"m\",\"password\":\"-0pBNvYgxw\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":77,\"name\":\"Mr. Adriel Romaguera\",\"email\":\"antonio24@example.net\"},\"token\":\"1|127dsolhgjhudgydgi13\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"The name field is required.\",\"errors\": {\"name\": [\"The name field is required.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\"message\": \"error\",\"error\": \"any error\"}",
+                            "name": ""
+                        }
+                    ],
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "// Auto-save token from login/register",
+                                    "if (pm.response.code === 200) {",
+                                    "    try {",
+                                    "        const response = pm.response.json();",
+                                    "        if (response.token) {",
+                                    "            pm.collectionVariables.set(\"token\", response.token);",
+                                    "            console.log(\"\u2713 Token saved successfully:\", response.token);",
+                                    "        }",
+                                    "    } catch (e) {",
+                                    "        console.error(\"Error saving token:\", e);",
+                                    "    }",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "logout",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/auth/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/auth/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"message\": \"logout successfully\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 400,
+                            "body": "{\"message\": \"error while logout\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\": \"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ],
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "// Auto-remove token on logout",
+                                    "if (pm.response.code === 200) {",
+                                    "    pm.collectionVariables.set(\"token\", \"\");",
+                                    "    console.log(\"\u2713 Token removed successfully\");",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "order-payments",
+            "description": "APIs for manage order payments",
+            "item": [
+                {
+                    "name": "process-payment",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/payments/:order_id/process",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/payments/:order_id/process",
+                            "variable": [
+                                {
+                                    "id": "order_id",
+                                    "key": "order_id",
+                                    "value": "12",
+                                    "description": "The ID of the order."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "16",
+                                    "description": "The ID of the order."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"payment_method\":\"credit_card\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":86,\"order_id\":228,\"payment_id\":\"pay_bfc53181-d647-36b2-9080-f9c2b76006f4\",\"payment_method\":\"credit_card\",\"status\":\"Failed\",\"status_label\":\"Failed\",\"payed_amount\":218.45,\"payment_details\":[],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\": \"Order not found\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"The payment_method field is required.\",\"errors\": {\"payment_method\": [\"The payment_method field is required.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"Payments allowed only for confirmed orders.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "get-payments",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/payments/get",
+                            "query": [
+                                {
+                                    "key": "order_id",
+                                    "value": "16",
+                                    "description": "Field to filter by specific order id",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "10",
+                                    "description": "Field to change per page",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}/api/payments/get?order_id=16&per_page=10"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":87,\"order_id\":229,\"payment_id\":\"pay_a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"payment_method\":\"credit_card\",\"status\":\"Failed\",\"status_label\":\"Failed\",\"payed_amount\":119.87,\"payment_details\":[],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":88,\"order_id\":230,\"payment_id\":\"pay_5eae1826-9491-3035-95e2-2524f6abb8b3\",\"payment_method\":\"paypal\",\"status\":\"Pending\",\"status_label\":\"Pending\",\"payed_amount\":123.09,\"payment_details\":[],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}],\"links\":{\"first\":\"\\/?page=1\",\"last\":\"\\/?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"\\/?page=1\",\"label\":\"1\",\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"\\/\",\"per_page\":10,\"to\":2,\"total\":2}}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "orders",
+            "description": "APIs for manage orders",
+            "item": [
+                {
+                    "name": "create-order",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/orders/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/orders/create"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"customer_name\":\"b\",\"customer_email\":\"zbailey@example.net\",\"customer_phone\":\"1374491716\",\"items\":[{\"product_name\":\"architecto\",\"quantity\":22,\"price\":84}]}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":224,\"customer_name\":\"Macey Rempel PhD\",\"customer_email\":\"justina.gaylord@example.org\",\"customer_phone\":\"843.428.7432\",\"status\":\"Pending\",\"status_label\":\"Pending\",\"total\":836.39,\"payment_status\":\"Paid\",\"payment_status_label\":\"Paid\",\"items\":[],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"The items field is required.\",\"errors\": {\"items\": [\"The items field is required.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "get-orders",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/orders/get",
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "Pending",
+                                    "description": "Field to search by status",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "10",
+                                    "description": "Field to change per page",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}/api/orders/get?status=Pending&per_page=10"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":225,\"customer_name\":\"Morgan Hirthe\",\"customer_email\":\"dare.emelie@example.com\",\"customer_phone\":\"+14324666067\",\"status\":\"Pending\",\"status_label\":\"Pending\",\"total\":1238.65,\"payment_status\":\"UnPaid\",\"payment_status_label\":\"Un Paid\",\"items\":[{\"id\":751,\"order_id\":225,\"product_name\":\"facere\",\"price\":157.91,\"quantity\":3,\"sub_total\":473.73,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":752,\"order_id\":225,\"product_name\":\"laboriosam\",\"price\":54.63,\"quantity\":4,\"sub_total\":218.52,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":753,\"order_id\":225,\"product_name\":\"adipisci\",\"price\":67.52,\"quantity\":2,\"sub_total\":135.04,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":754,\"order_id\":225,\"product_name\":\"deleniti\",\"price\":24.5,\"quantity\":4,\"sub_total\":98,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":755,\"order_id\":225,\"product_name\":\"doloremque\",\"price\":130.4,\"quantity\":2,\"sub_total\":260.8,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":756,\"order_id\":225,\"product_name\":\"libero\",\"price\":175.43,\"quantity\":3,\"sub_total\":526.29,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":226,\"customer_name\":\"Prof. Kyla Kutch DDS\",\"customer_email\":\"colt.balistreri@example.net\",\"customer_phone\":\"+1-380-698-8637\",\"status\":\"Confirmed\",\"status_label\":\"Confirmed\",\"total\":1064.66,\"payment_status\":\"UnPaid\",\"payment_status_label\":\"Un Paid\",\"items\":[{\"id\":757,\"order_id\":226,\"product_name\":\"alias\",\"price\":28,\"quantity\":3,\"sub_total\":84,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":758,\"order_id\":226,\"product_name\":\"voluptate\",\"price\":45.96,\"quantity\":4,\"sub_total\":183.84,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":759,\"order_id\":226,\"product_name\":\"et\",\"price\":160.86,\"quantity\":3,\"sub_total\":482.58,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":760,\"order_id\":226,\"product_name\":\"rerum\",\"price\":33.34,\"quantity\":2,\"sub_total\":66.68,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"},{\"id\":761,\"order_id\":226,\"product_name\":\"assumenda\",\"price\":110.52,\"quantity\":3,\"sub_total\":331.56,\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}],\"links\":{\"first\":\"\\/?page=1\",\"last\":\"\\/?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"active\":false},{\"url\":\"\\/?page=1\",\"label\":\"1\",\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"active\":false}],\"path\":\"\\/\",\"per_page\":10,\"to\":2,\"total\":2}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "update-order",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/orders/:id/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/orders/:id/update",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "16",
+                                    "description": "The ID of the order."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"customer_name\":\"b\",\"customer_email\":\"zbailey@example.net\",\"customer_phone\":\"1374491716\",\"items\":[{\"product_name\":\"architecto\",\"quantity\":22,\"price\":84}],\"status\":\"Confirmed\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":227,\"customer_name\":\"Macey Rempel PhD\",\"customer_email\":\"cecil42@example.com\",\"customer_phone\":\"1-463-692-1881\",\"status\":\"Pending\",\"status_label\":\"Pending\",\"total\":684.01,\"payment_status\":\"Paid\",\"payment_status_label\":\"Paid\",\"items\":[],\"created_at\":\"2025-12-09T19:01:09.000000Z\",\"updated_at\":\"2025-12-09T19:01:09.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"Cannot edit order that has payments\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\": \"Order not found\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"The items field is required.\",\"errors\": {\"items\": [\"The items field is required.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "delete-order",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api/orders/:order_id/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}/api/orders/:order_id/delete",
+                            "variable": [
+                                {
+                                    "id": "order_id",
+                                    "key": "order_id",
+                                    "value": "12",
+                                    "description": "The ID of the order."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "16",
+                                    "description": "The ID of the order."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "en"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"message\": \"order deleted successfully\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"Cannot delete order that has payments\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\": \"Order not found\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    }
+}
